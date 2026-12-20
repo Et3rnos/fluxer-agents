@@ -1,0 +1,27 @@
+# Fluxer instance for fluxer-agents. Settings come from .env next to this file
+# (copy .env.example); machine-specific extras can go in compose.local.yaml.
+# Start it from the repo root: docker compose -f infra/fluxer/compose.yaml up -d
+name: fluxer-agents
+services:
+  fluxer:
+    image: ghcr.io/fluxerapp/fluxer:2026.1206.153645
+    restart: unless-stopped
+    stop_grace_period: 130s
+    environment:
+      FLUXER_INSTALL_METHOD: compose
+      FLUXER_DOMAIN: ${FLUXER_DOMAIN:-localhost}
+      FLUXER_PUBLIC_SCHEME: http
+      FLUXER_PUBLIC_PORT: "${FLUXER_PORT:-8091}"
+      FLUXER_EDGE_MODE: proxy
+      FLUXER_EDGE_TRUSTED_PROXIES: private_ranges
+      FLUXER_LIVEKIT_ENABLED: "false"
+      FLUXER_UNFURL_ENABLED: "false"
+      FLUXER_UPDATE_CHECK: "false"
+    ports:
+      - "127.0.0.1:${FLUXER_PORT:-8091}:8080"
+    volumes:
+      - fluxer-data:/var/lib/fluxer
+
+volumes:
+  fluxer-data:
+    name: fluxer-agents-data

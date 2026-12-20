@@ -1,0 +1,4 @@
+node_modules/
+infra/fluxer/admin-credentials
+infra/fluxer/.env
+infra/fluxer/compose.local.yaml
